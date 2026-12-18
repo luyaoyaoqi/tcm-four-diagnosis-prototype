@@ -1,0 +1,365 @@
+/* ==========================================================================
+   设计令牌 · Design Tokens
+   色板来源：辅助诊疗.tokens.json → Light（浅色主题）
+   与产品线其它系统（院线项目 / 患者端原型）共用同一套色板与命名，
+   派生规则、对比度校准、圆角档位保持一致，仅尺寸按桌面端调整。
+
+   ── 落地判断 ──────────────────────────────────────────────
+   1) 语义收敛为「一主色 + 三状态 + 中性阶」：
+      蓝 Primary = 品牌与人的操作；绿 Success = 可信 / 已完成；
+      橙 Warning = 待处理 / 需核对；红 Error = 危险 / 错误；灰 Info = 中性。
+      同一屏最多出现两种彩色，避免花。
+   2) 对比度按 WCAG AA 校准（正文 ≥4.5:1，大字 ≥3:1）：
+      · 品牌实心按钮用 #0F62A8（白字 6.30:1），Primary 原值 #1A7FCC 白字仅 4.24:1
+      · 次要文字用 Info-Dark-2 #666970（5.50:1），不用 #7E8289（3.86:1）
+      · 绿色文字用 Success-Dark-2 #2E7A5A（5.19:1）
+      · 橙色文字用派生 #8A4B00（6.80:1），Warning-Dark-2 只有 3.90:1
+      · 蓝色文字用派生 #0B6394（6.51:1）
+   3) 层次用「面 + 阴影」表达，描边只用于需要界定边界的控件。
+   4) 圆角收敛到 8 / 12 / 16 / 20 / 999 五档。
+   5) 字体全站无衬线建立层级；衬线只保留在品牌标识一处。
+   ========================================================================== */
+
+:root {
+  /* ---------- 品牌主色 · Primary（蓝）---------- */
+  --brand-50:#EDF4FA;  /* Primary-9   —— 浅底、提示条 */
+  --brand-100:#D7E5F3; /* Primary-8 */
+  --brand-200:#B2CFE8; /* Primary-7 */
+  --brand-300:#7FBAE0; /* Primary-5 */
+  --brand-400:#4AA1D6; /* Primary-3 */
+  --brand-500:#1A7FCC; /* Primary     —— 描边 / 图标 / 强调 / 选中 */
+  --brand-600:#0F62A8; /* 派生：Primary 加深一档 —— 实心按钮底（白字 6.30:1 ✓） */
+  --brand-700:#0B4C7E; /* 派生：按下态 */
+  --brand-text:#0B6394;/* 派生：浅蓝底上的文字（6.51:1 ✓） */
+
+  /* ---------- 可信 / 完成 · Success（绿）---------- */
+  --success-50:#F2F9F4;  /* Success-9 */
+  --success-100:#E0F0E6; /* Success-8 */
+  --success-200:#C2E2CF; /* Success-7 */
+  --success-300:#94CEB0; /* Success-5 */
+  --success-400:#64B890; /* Success-3 */
+  --success-500:#3D9A6F; /* Success */
+  --success-600:#2E7A5A; /* Success-Dark-2 —— 文字（白底 5.19:1 ✓） */
+  --success-text:#2E7A5A;
+
+  /* ---------- 待处理 · Warning（橙）---------- */
+  --warning-50:#FFF4E8;  /* Warning-9 */
+  --warning-100:#FFE5CC; /* Warning-8 */
+  --warning-200:#FFD49F; /* Warning-7 */
+  --warning-300:#FFBC72; /* Warning-5 */
+  --warning-400:#FF9E40; /* Warning-3 */
+  --warning-500:#F77D00; /* Warning */
+  --warning-600:#CC6400; /* Warning-Dark-2 */
+  --warning-text:#8A4B00;/* 派生：浅橙底上的文字（6.80:1 ✓） */
+
+  /* ---------- 危险 · Error（红）---------- */
+  --error-50:#FEEFEF;  /* Error-9 */
+  --error-100:#FCD6D6; /* Error-8 */
+  --error-200:#F9B8B8; /* Error-7 */
+  --error-300:#F59999; /* Error-5 */
+  --error-400:#F17A7A; /* Error-3 */
+  --error-500:#ED5C5C; /* Error */
+  --error-600:#BD3B3B; /* Error-Dark-2 —— 文字 5.45:1 ✓ */
+  --error-text:#BD3B3B;
+
+  /* ---------- 中性 · Info（灰）---------- */
+  --info-50:#F6F7F8;  /* Info-9 */
+  --info-100:#ECEDEF; /* Info-8 */
+  --info-200:#DCDFE0; /* Info-7 */
+  --info-300:#B9BCC3; /* Info-5 */
+  --info-400:#9DA1A8; /* Info-3 */
+  --info-500:#7E8289; /* Info */
+  --info-600:#666970; /* Info-Dark-2 —— 文字 5.50:1 ✓ */
+  --info-text:#666970;
+
+  /* ---------- 文字阶 ---------- */
+  --text-1:#333538;    /* 标题、正文       12.30:1 */
+  --text-2:#5B5E64;    /* 常规正文         6.50:1 */
+  --text-3:#666970;    /* 次要说明         5.50:1 */
+  --text-4:#98A0A8;    /* 占位、装饰性文字 */
+  --text-disabled:#C0C4CC;
+
+  /* ---------- 填充阶 ---------- */
+  --fill-0:#FFFFFF;  /* Blank */
+  --fill-1:#F9FAFC;  /* ExtraLight */
+  --fill-2:#F7F8FA;  /* Lighter */
+  --fill-3:#F2F4F7;  /* Light   —— AI 气泡底 */
+  --fill-4:#E9EBF0;  /* Base    —— 禁用态、占位块 */
+  --fill-5:#DFE2E6;  /* Dark */
+  --fill-6:#D5D8DD;  /* Darker */
+
+  /* ---------- 描边阶 ---------- */
+  --border-1:#F2F4F7; /* 分隔线 hairline */
+  --border-2:#E9EBF0; /* 控件描边 */
+  --border-3:#DFE2E6; /* 输入框描边 */
+  --border-4:#D5D8DD; /* 强描边 */
+  --border-5:#BBC0C7;
+  --border-6:#A9ADB3;
+
+  /* ---------- 背景 / 遮罩 ---------- */
+  --bg-page:#F5F6F8;
+  --bg-base:#FFFFFF;
+  --bg-sunken:#F7F8FA;
+  --overlay-1:rgba(0,0,0,.25);
+  --overlay-2:rgba(0,0,0,.70);
+  --overlay-3:rgba(0,0,0,.80);
+  --mask-1:rgba(255,255,255,.30);
+  --mask-2:rgba(255,255,255,.90);
+
+  /* ---------- 阴影（层次用，不画描边） ---------- */
+  --elev-1:0 1px 2px rgba(21,24,21,.05);
+  --elev-2:0 4px 14px rgba(21,24,21,.07);
+  --elev-3:0 16px 40px rgba(21,24,21,.16);
+  --elev-bar:0 -1px 0 var(--border-1);
+
+  /* ---------- 字体 ---------- */
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --font-mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --fs-display:22px; --lh-display:30px;  /* 页面主标题 */
+  --fs-h1:18px;      --lh-h1:26px;       /* 区块标题 */
+  --fs-h2:15px;      --lh-h2:22px;       /* 卡片标题 / 小标题 */
+  --fs-body:14px;    --lh-body:22px;     /* 正文 */
+  --fs-sm:13px;      --lh-sm:20px;       /* 次要说明 */
+  --fs-xs:12px;      --lh-xs:18px;       /* 标签 / 徽标 */
+  --fs-xxs:11px;     --lh-xxs:16px;      /* 极小辅助 */
+
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+
+  /* ---------- 间距（4 基准） ---------- */
+  --sp-1:4px;  --sp-2:8px;  --sp-3:12px; --sp-4:16px;
+  --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px;
+
+  --gap-card:14px;      /* 卡片之间 */
+  --pad-card:18px;      /* 卡片内边距 */
+  --pad-page:22px;      /* 页面内边距 */
+
+  /* ---------- 圆角（五档） ---------- */
+  --r-sm:8px;    /* 控件：输入框 / 按钮 / 选项 */
+  --r-md:12px;   /* 卡片 */
+  --r-lg:16px;   /* 面板 / 弹窗 */
+  --r-xl:20px;   /* 主视觉卡 */
+  --r-full:999px;/* 药丸 */
+
+  /* ---------- 尺寸（桌面端） ---------- */
+  --topbar-h:56px;
+  --nav-w:210px;
+  --control-h:36px;    /* 输入框 / 次要按钮 */
+  --control-h-lg:40px; /* 主行动按钮 */
+  --row-h:48px;        /* 表格行 */
+  --tap:36px;
+
+  --ease:cubic-bezier(.2,.8,.3,1);
+
+  /* ---------- 四诊语义色（取自 token 家族，避免体系外颜色） ----------
+     望 = Primary  闻 = Success  问 = Warning  切 = Primary-Dark-2
+     四者均为 tokens.json 内的原始值，不引入新色相。 */
+  --d-wang:#1A7FCC;  --d-wang-bg:#EDF4FA;
+  --d-wen:#3D9A6F;   --d-wen-bg:#F2F9F4;
+  --d-ask:#F77D00;   --d-ask-bg:#FFF4E8;
+  --d-qie:#003E6E;   --d-qie-bg:#E9EBF0;
+}
+
+/* ==========================================================================
+   皮肤 · 毛玻璃（Glassmorphism）
+   --------------------------------------------------------------------------
+   依据 dsh-ui-ux-pro-max 设计库 glassmorphism 条目：
+     backdrop blur 10–20px · 半透明白 15–30% · 1px 浅色描边 · 背景须 vibrant
+   但该条目同时标注「不适用：低对比背景、关键无障碍、性能受限」——
+   而四诊是医疗工作站，表格与色值表是判读依据，玻璃只用于「外壳与浮层」：
+     · 玻璃层：顶栏 / 侧导航 / 向导条 / 弹窗 / 遮罩 / 浮层按钮
+     · 数据层：表格、参数表、AI 结论区保持高不透明度，保证 4.5:1 与逐行可读
+   实现要点：
+     1. 玻璃是「叠加」不是「替换」——所有玻璃面都是半透明，需要身后有色彩才成立，
+        故页面底改为蓝青双径向渐变（ambient），提供可折射的色场。
+     2. 每个玻璃面叠一层 inset 顶部高光（模拟受光面），这是玻璃拟态的关键识别特征。
+     3. 无 backdrop-filter 支持时（@supports）自动降级为不透明，避免文字失去底色。
+     4. prefers-reduced-motion 时关闭呼吸动画与过渡。
+   ========================================================================== */
+
+:root {
+  /* ---------- 毛玻璃令牌 ---------- */
+  --glass-blur:18px;                 /* 规范区间 10–20px，取上限保证边界柔化 */
+  --glass-tint:rgba(255,255,255,.52);/* 玻璃面本体 */
+  --glass-tint-strong:rgba(255,255,255,.82);/* 数据密集处（表格、参数表） */
+  --glass-tint-soft:rgba(255,255,255,.38);/* 次级浮层 */
+  --glass-edge:rgba(255,255,255,.62);/* 受光描边 */
+  --glass-inner:inset 0 1px 0 rgba(255,255,255,.75);/* 顶部高光 */
+  --glass-ring:inset 0 0 0 1px rgba(15,98,168,.10);/* 内侧品牌色描边 */
+  --glass-shadow:0 8px 28px rgba(21,48,72,.10),0 1px 2px rgba(21,48,72,.06);
+  --glass-shadow-lg:0 24px 64px rgba(21,48,72,.20),0 2px 6px rgba(21,48,72,.08);
+}
+
+/* ---------- 毛玻璃皮肤（挂到 html[data-skin="glass"]） ---------- */
+[data-skin="glass"] {
+  color-scheme: light;
+
+  /* 页面底：蓝 + 青双径向渐变，给玻璃提供可折射的色场 */
+  --bg-page:#EAF1F7;
+  --bg-base:#FFFFFF;
+  --bg-sunken:#EFF4F9;
+  --fill-2:rgba(255,255,255,.52);
+  --fill-3:rgba(255,255,255,.44);
+  --fill-4:rgba(15,98,168,.09);
+
+  /* 描边：实线改为半透明，避免玻璃上出现硬边 */
+  --border-1:rgba(15,98,168,.10);
+  --border-2:rgba(15,98,168,.14);
+  --border-3:rgba(15,98,168,.20);
+  --border-4:rgba(15,98,168,.26);
+
+  /* 阴影：玻璃需要更深更柔的投影来拉开层次 */
+  --elev-1:0 1px 2px rgba(21,48,72,.06);
+  --elev-2:0 6px 18px rgba(21,48,72,.09);
+  --elev-3:0 20px 48px rgba(21,48,72,.18);
+  --elev-bar:0 -1px 0 rgba(15,98,168,.10);
+
+  /* 遮罩：弹窗背后加重，让玻璃浮层更清晰 */
+  --overlay-1:rgba(18,42,64,.34);
+  --overlay-3:rgba(18,42,64,.48);
+  --mask-1:rgba(233,241,248,.55);
+  --mask-2:rgba(240,246,251,.86);
+}
+
+/* 玻璃页面底：两层径向渐变 + 一层极淡线性，营造环境光 */
+[data-skin="glass"] .app {
+  background:
+    radial-gradient(1150px 720px at 10% -8%, rgba(26,127,204,.34), transparent 60%),
+    radial-gradient(980px 660px at 94% 4%, rgba(61,154,111,.28), transparent 58%),
+    radial-gradient(820px 600px at 78% 100%, rgba(0,62,110,.24), transparent 56%),
+    radial-gradient(700px 520px at 4% 92%, rgba(247,125,0,.14), transparent 58%),
+    linear-gradient(180deg, #E9F1F8 0%, #DFEAF4 100%);
+  background-attachment: fixed;
+}
+[data-skin="glass"] .body { background: transparent; }
+
+/* ---------- 玻璃面：顶栏 / 侧导航 / 向导条 ---------- */
+[data-skin="glass"] .topbar,
+[data-skin="glass"] .nav,
+[data-skin="glass"] .wizard-bar {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-inner), var(--glass-ring), var(--glass-shadow);
+}
+[data-skin="glass"] .topbar { border-bottom: 1px solid var(--glass-edge); }
+[data-skin="glass"] .nav { border-right: 1px solid var(--glass-edge); box-shadow: var(--glass-inner), var(--glass-ring); }
+[data-skin="glass"] .wizard-bar { border-radius: var(--r-lg); }
+
+/* ---------- 玻璃面：卡片 ---------- */
+[data-skin="glass"] .card {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-inner), var(--glass-ring), var(--glass-shadow);
+}
+
+/* 数据密集区提高不透明度：判读依据不能因背景而漂移 */
+[data-skin="glass"] .card.flush,
+[data-skin="glass"] .table.quant,
+[data-skin="glass"] .ai-panel,
+[data-skin="glass"] .card:has(.table.quant) {
+  background: var(--glass-tint-strong);
+}
+[data-skin="glass"] .table thead th { background: rgba(237,244,250,.86); }
+[data-skin="glass"] .table tbody tr:nth-child(even) { background: rgba(255,255,255,.34); }
+[data-skin="glass"] .table tbody tr:hover { background: rgba(26,127,204,.07); }
+
+/* ---------- 玻璃面：弹窗与浮层 ---------- */
+[data-skin="glass"] .modal {
+  background: var(--glass-tint-strong);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-inner), var(--glass-ring), var(--glass-shadow-lg);
+}
+[data-skin="glass"] .mask {
+  background: rgba(18,42,64,.48);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- 玻璃面：操作条 / 提示条 / 其它浮起件 ---------- */
+[data-skin="glass"] .toast {
+  background: var(--glass-tint-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-inner), var(--glass-ring), var(--glass-shadow-lg);
+}
+[data-skin="glass"] .opt-chip.sel,
+[data-skin="glass"] .step.active,
+[data-skin="glass"] .nav-item.active {
+  background: rgba(26,127,204,.14);
+  border-color: rgba(26,127,204,.34);
+}
+[data-skin="glass"] .btn-primary {
+  background: linear-gradient(180deg, #1A7FCC, var(--brand-600));
+  box-shadow: 0 2px 8px rgba(15,98,168,.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+[data-skin="glass"] .btn-success {
+  background: linear-gradient(180deg, #47A87E, var(--success-600));
+  box-shadow: 0 2px 8px rgba(46,122,90,.30), inset 0 1px 0 rgba(255,255,255,.28);
+}
+[data-skin="glass"] .viewport { box-shadow: inset 0 2px 12px rgba(21,48,72,.24); }
+
+/* 降级：无 backdrop-filter 时玻璃面改为不透明，保证文字始终有底色 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-skin="glass"] .topbar,
+  [data-skin="glass"] .nav,
+  [data-skin="glass"] .wizard-bar,
+  [data-skin="glass"] .card,
+  [data-skin="glass"] .modal,
+  [data-skin="glass"] .toast {
+    background: rgba(255,255,255,.97);
+  }
+}
+
+/* 降级：降低动态偏好时关闭呼吸光与过渡 */
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="glass"] * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- 毛玻璃：登录页 ----------
+   登录页不走 .app 外壳，所以环境色场与玻璃面要单独给一套，
+   保持与系统内界面同一语言。 */
+[data-skin="glass"] .login {
+  background:
+    radial-gradient(900px 620px at 6% 0%, rgba(26,127,204,.30), transparent 60%),
+    radial-gradient(820px 600px at 96% 10%, rgba(61,154,111,.24), transparent 58%),
+    radial-gradient(760px 560px at 70% 100%, rgba(0,62,110,.20), transparent 58%),
+    linear-gradient(160deg, #E9F1F8 0%, #DFEAF4 100%);
+  background-attachment: fixed;
+}
+[data-skin="glass"] .login::before { background: rgba(26,127,204,.10); }
+[data-skin="glass"] .login::after { background: rgba(255,255,255,.55); }
+[data-skin="glass"] .login-brand { color: var(--text-1); }
+[data-skin="glass"] .lb-logo .cn { color: var(--brand-700); }
+[data-skin="glass"] .lb-title p { color: var(--text-3); opacity: 1; }
+[data-skin="glass"] .login .login-card {
+  box-shadow: var(--glass-inner), var(--glass-ring), var(--glass-shadow-lg);
+}
+[data-skin="glass"] .lb-modules span {
+  background: var(--glass-tint); border-color: var(--glass-edge); color: var(--text-2);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+[data-skin="glass"] .lb-modules span.on { background: var(--brand-600); color: #fff; border-color: transparent; }
+[data-skin="glass"] .lb-foot { color: var(--text-3); }
+[data-skin="glass"] .login-tip {
+  background: rgba(237,244,250,.82);
+  border: 1px solid rgba(26,127,204,.16);
+}
+[data-skin="glass"] .login-skin {
+  background: var(--glass-tint-strong);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-color: var(--glass-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}

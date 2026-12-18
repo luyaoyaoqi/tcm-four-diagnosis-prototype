@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>临床密度 · Clinical Dense — 四诊采集系统视觉风格选型</title>
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --surface-2:#FAFAFB; --text:#1A1C1E; --text-2:#5A6068; --text-3:#8A9099;
+  --border:#E1E4E8; --border-2:#CDD2D8; --primary:#0F62A8; --primary-text:#FFFFFF; --primary-soft:#E8F1FA;
+  --ok:#2E7A5A; --ok-soft:#E6F2EC; --warn:#8A4B00; --warn-soft:#FFF3E4; --err:#B3261E;
+  --wang:#0F62A8; --wen:#2E7A5A; --ask:#7A5CB8; --qie:#B26A00;
+  --r:3px; --r-sm:2px; --sh:0 0 0 1px var(--border); --sh-2:0 0 0 1px var(--border);
+  --fs:13px; --gap:8px; --pad:14px; --ch:32px;
+  --font:'Inter','Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 var(--fs)/1.5 var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.topbar{height:52px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 16px}
+.brand .cn{font-weight:700;font-size:15px;letter-spacing:.5px}
+.brand .en{font-size:10px;color:var(--text-3);letter-spacing:1.2px;margin-left:8px}
+.mod{border-left:1px solid var(--border-2);padding-left:14px;font-weight:600;color:var(--primary);font-size:12px}
+.chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2)}
+.avatar{width:22px;height:22px;border-radius:2px;background:var(--primary-soft);color:var(--primary);display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.spacer{flex:1}
+.devs{font-size:11px;color:var(--text-2);font-family:var(--font)}
+.devs i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:3px}
+.devs i.ok{background:var(--ok)}.devs i.busy{background:#D99100}
+.who{display:flex;align-items:center;gap:7px;font-size:12px}
+.shell{display:grid;grid-template-columns:196px 1fr;height:calc(100vh - 52px)}
+.nav{background:var(--surface);border-right:1px solid var(--border);padding:12px 0;display:flex;flex-direction:column}
+.ngroup{padding:0 8px 10px}
+.ngt{font-size:10px;letter-spacing:1.4px;color:var(--text-3);text-transform:uppercase;padding:6px 8px}
+.nitem{display:flex;align-items:center;gap:8px;padding:7px 8px;font-size:12.5px;color:var(--text-2);cursor:pointer;border-left:2px solid transparent}
+.nitem .dot{width:5px;height:5px;background:var(--border-2);border-radius:50%}
+.nitem.on{background:var(--primary-soft);color:var(--primary);font-weight:600;border-left-color:var(--primary)}
+.nitem.on .dot{background:var(--primary)}
+.badge{margin-left:auto;background:var(--primary);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px}
+.nfoot{margin-top:auto;padding:10px 16px;font-size:12px;color:var(--text-3);border-top:1px solid var(--border)}
+.main{overflow:auto;padding:var(--pad)}
+.wizard{background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;gap:20px;padding:10px 14px;margin-bottom:var(--gap)}
+.wbrand .cn{font-weight:700;font-size:14px;letter-spacing:2px}
+.wbrand .en{font-size:9px;color:var(--text-3);letter-spacing:2px}
+.steps{display:flex;align-items:center;gap:2px;flex:1}
+.step{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px}
+.step .ic{width:22px;height:22px;border-radius:2px;border:1px solid var(--border-2);display:grid;place-items:center;font-size:10px;color:var(--text-3);background:var(--surface-2)}
+.step.done .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.cur .ic{background:var(--primary);border-color:var(--primary);color:#fff}
+.step .lb{font-size:10.5px;color:var(--text-2)}
+.step.cur .lb{color:var(--primary);font-weight:600}
+.sep{width:14px;height:1px;background:var(--border-2)}
+.head{display:flex;align-items:flex-end;gap:12px;margin:12px 0 10px}
+.ttl{font-size:18px;font-weight:700}
+.sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.tags{margin-left:auto;display:flex;gap:6px}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:2px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.tag.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.tag.brand{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.tag.wang{background:#E8F1FA;color:var(--wang);border-color:transparent}
+.capture{display:grid;grid-template-columns:232px 1fr 200px;gap:var(--gap);align-items:stretch}
+.col{display:flex;flex-direction:column;gap:var(--gap)}
+.card{background:var(--surface);border:1px solid var(--border);padding:var(--pad);border-radius:var(--r)}
+.card.grow{flex:1;display:flex;flex-direction:column}
+.ct{font-size:12px;font-weight:700;margin-bottom:9px;display:flex;align-items:baseline;gap:8px}
+.ct .sub{font-weight:400}
+.fig{background:#F0F1F3;border-radius:var(--r-sm);overflow:hidden;aspect-ratio:4/3}
+.fig svg{width:100%;height:100%;display:block}
+.guide ul{margin:9px 0 0;padding-left:16px;color:var(--text-2);font-size:11.5px;line-height:1.9}
+.viewport{position:relative;height:210px;border-radius:var(--r-sm);background:radial-gradient(circle at 50% 45%,#6B5A4C,#2A2724 70%);display:grid;place-items:center}
+.ring{width:120px;height:150px;border:1.5px dashed rgba(255,255,255,.75);border-radius:60% 60% 48% 48%}
+.vhint{position:absolute;top:12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:5px 11px;border-radius:2px}
+.qc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.q{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text-2)}
+.q i{flex:1;height:3px;display:block;border-radius:2px;
+  background:linear-gradient(90deg,var(--ok) var(--w,0%),var(--border-2) var(--w,0%))}
+.q.bad i{background:linear-gradient(90deg,var(--err) var(--w,0%),var(--border-2) var(--w,0%))}
+.q em{font-style:normal;font-size:10.5px}.q em.ok{color:var(--ok)}.q em.bad{color:var(--err)}
+.ai{margin-top:10px;background:var(--surface-2);border:1px solid var(--border);padding:11px;border-radius:var(--r-sm)}
+.aihead{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.badge-ai{background:var(--primary);color:#fff;font-size:10px;padding:2px 7px;font-weight:600}
+.aihead b{font-size:12.5px}
+.aihead .t,.t{font-size:11px;color:var(--text-3)}
+.aihead .btn{margin-left:auto}
+.row{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.btn{height:var(--ch);padding:0 13px;border:1px solid var(--border-2);background:var(--surface);color:var(--text);font:inherit;font-size:12px;border-radius:var(--r-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.sm{height:26px;padding:0 9px;font-size:11px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-text);font-weight:600}
+.btn.ghost{border-color:var(--primary);color:var(--primary)}
+.btn.plain{background:var(--surface-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.mosaic{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);padding:8px 10px;border-radius:var(--r-sm);margin-bottom:10px}
+.mosaic b{font-size:11.5px}.mosaic .tag{margin-left:auto}
+.airow{display:grid;grid-template-columns:44px 1fr 44px 60px;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.dim{font-size:11px;color:var(--text-2)}
+.val{font-size:13px;font-weight:600}
+.cf{font-size:10.5px;color:var(--text-3);text-align:right}
+.fx{font-size:10.5px;color:var(--primary);text-decoration:underline}
+.bar{grid-column:1/-1;height:3px;background:var(--border);display:block;margin-top:3px}
+.bar b{display:block;height:3px;background:var(--ok)}.bar.mid b{background:#D99100}
+.ainote{font-size:11px;color:var(--text-3);padding-top:8px}
+.ops .card{display:flex;flex-direction:column;gap:0}
+.btnsep{height:1px;background:var(--border);margin:6px 0}
+.actbar{display:flex;justify-content:center;gap:12px;margin-top:var(--gap)}
+.actbar .btn{height:38px;min-width:190px;font-size:13px}
+.tablecard{margin-top:var(--gap)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-size:10.5px;color:var(--text-3);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--border-2);text-transform:uppercase;letter-spacing:.4px}
+td{padding:8px 9px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+.mini i{display:inline-block;width:14px;height:5px;background:var(--border-2);margin-right:2px;border-radius:1px}
+.mini i.on-wang{background:var(--wang)}.mini i.on-wen{background:var(--wen)}
+.mini i.on-ask{background:var(--ask)}.mini i.on-qie{background:var(--qie)}
+.back{position:fixed;right:20px;bottom:20px;z-index:99;background:#111;color:#fff;font:500 12.5px/1 system-ui;
+  padding:11px 17px;border-radius:8px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.24);text-decoration:none}
+.back:hover{background:#333}
+</style></head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="cn">中医智能诊疗</span><span class="en">TCM SUITE</span></div>
+  <span class="mod">四诊采集</span>
+  <div class="chip"><span class="avatar">路</span><span><b>路遥</b>　男 · 30岁</span></div>
+  <div class="spacer"></div>
+  <div class="devs"><i class="ok"></i>TC-200　<i class="ok"></i>PM-300　<i class="busy"></i>GS-100</div>
+  <div class="who"><span class="avatar">李</span>李文彬 主任医师</div>
+</header>
+<div class="shell">
+  <nav class="nav">
+    <div class="ngroup"><div class="ngt">采集</div>
+      <div class="nitem "><span class="dot"></span>采集工作台<span class="badge">3</span></div><div class="nitem "><span class="dot"></span>患者管理</div><div class="nitem on"><span class="dot"></span>四诊采集</div><div class="nitem "><span class="dot"></span>采集记录</div></div><div class="ngroup"><div class="ngt">输出</div>
+      <div class="nitem "><span class="dot"></span>报告导出</div></div><div class="ngroup"><div class="ngt">配置</div>
+      <div class="nitem "><span class="dot"></span>设备设置</div></div>
+    <div class="nfoot">退出登录</div>
+  </nav>
+  <main class="main">
+    <div class="wizard">
+      <div class="wbrand"><div class="cn">望闻切问</div><div class="en">wang wen qie wen</div></div>
+      <div class="steps">
+        <div class="step done ">
+          <div class="ic">✓</div><div class="lb">面诊</div></div>
+          <div class="sep"></div><div class="step done cur">
+          <div class="ic">✓</div><div class="lb">舌诊</div></div>
+          <div class="sep"></div><div class="step  ">
+          <div class="ic">3</div><div class="lb">舌下脉络</div></div>
+          <div class="sep"></div><div class="step  ">
+          <div class="ic">4</div><div class="lb">口气辨识</div></div>
+          <div class="sep"></div><div class="step done ">
+          <div class="ic">✓</div><div class="lb">脉诊-左手</div></div>
+          <div class="sep"></div><div class="step  ">
+          <div class="ic">6</div><div class="lb">脉诊-右手</div></div>
+          <div class="sep"></div><div class="step  ">
+          <div class="ic">7</div><div class="lb">血压脉率</div></div>
+          <div class="sep"></div><div class="step  ">
+          <div class="ic">8</div><div class="lb">体质辨识</div></div>
+          
+      </div>
+    </div>
+
+    <div class="head">
+      <div><div class="ttl">舌诊</div><div class="sub">第 2 / 8 项 · 患者 路遥（男 · 30岁）</div></div>
+      <div class="tags"><span class="tag wang">望诊</span><span class="tag ok">已完成</span></div>
+    </div>
+
+    <div class="capture">
+      <div class="col guide">
+        <div class="card grow">
+          <div class="ct">采集示意</div>
+          <div class="fig"><svg viewBox="0 0 320 232" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%">
+  <defs>
+    <linearGradient id="gPaper" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FBFCFD"/><stop offset="1" stop-color="#EDF2F7"/></linearGradient>
+    <linearGradient id="gSkin" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2DDCA"/><stop offset="0.55" stop-color="#E7C9AE"/><stop offset="1" stop-color="#D8B394"/></linearGradient>
+    <linearGradient id="gHair" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#4A443E"/><stop offset="1" stop-color="#2C2926"/></linearGradient>
+    <linearGradient id="gTongue" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#E39A93"/><stop offset="1" stop-color="#C66A64"/></linearGradient>
+  </defs>
+  <rect width="320" height="232" fill="url(#gPaper)"/>
+  <rect x="52" y="16" width="216" height="200" rx="12" fill="#fff" opacity=".55"/>
+  <rect x="118" y="116" width="84" height="84" rx="10" fill="none" stroke="#4AA1D6" stroke-width="1.3" stroke-dasharray="5 4" opacity=".72"/>
+  <path d="M160 30c-44 0-66 30-67 72 0 0 3 18 7 30-2-22 0-46 12-62 16-18 80-18 96 0 12 16 14 40 12 62 4-12 7-30 7-30-1-42-23-72-67-72z" fill="url(#gHair)"/>
+  <path d="M160 44c-32 0-50 22-53 56-2 24 5 56 25 80 9 10 18 15 28 15s19-5 28-15c20-24 27-56 25-80-3-34-21-56-53-56z" fill="url(#gSkin)" stroke="#5B5E64" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M130 94c6-4 16-4 22 0M170 94c6-4 16-4 22 0" stroke="#5B5E64" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M131 104c5-4 14-4 19 0-5 5-14 5-19 0z" fill="#fff" stroke="#5B5E64" stroke-width="1.2"/>
+  <circle cx="140.5" cy="103.5" r="2.4" fill="#3A3733"/>
+  <path d="M170 104c5-4 14-4 19 0-5 5-14 5-19 0z" fill="#fff" stroke="#5B5E64" stroke-width="1.2"/>
+  <circle cx="179.5" cy="103.5" r="2.4" fill="#3A3733"/>
+  <path d="M160 106l-3 17c1 3 5 3 7 1" stroke="#5B5E64" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M140 128c8-6 32-6 40 0-6 9-34 9-40 0z" fill="#5C3630" stroke="#5B5E64" stroke-width="1.4"/>
+  <path d="M134 126c6-5 46-5 52 0" stroke="#5B5E64" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M146 132c2 16 6 40 14 52 8-12 12-36 14-52-8 4-20 4-28 0z" fill="url(#gTongue)" stroke="#5B5E64" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M160 138v42" stroke="#B1544E" stroke-width="1.2" opacity=".75"/>
+  <path d="M151 152h18M153 162h14" stroke="#B1544E" stroke-width="1" opacity=".5"/>
+  <path d="M100 132v52M104 132v52" stroke="#0B6394" stroke-width="1" opacity=".7"/>
+  <path d="M100 132l4 -3v6zM100 184l4 -3v6z" fill="#0B6394" opacity=".7"/>
+  <text x="94" y="162" font-size="12" fill="#0B6394" text-anchor="end" font-family="Inter,sans-serif">1/3</text>
+</svg></div>
+          <ul><li>请自然张嘴并伸出舌头</li><li>伸出约全舌的 1/3 长度</li></ul>
+        </div>
+      </div>
+
+      <div class="col mid">
+        <div class="card grow">
+          <div class="viewport"><div class="ring"></div><div class="vhint">摄像头已开启 · 请按引导轮廓就位</div></div>
+          <div class="qc">
+            <div class="q"><span>光线</span><i style="--w:92%"></i><em class="ok">合格</em></div>
+            <div class="q"><span>角度</span><i style="--w:78%"></i><em class="ok">合格</em></div>
+            <div class="q bad"><span>距离</span><i style="--w:41%"></i><em class="bad">偏斜</em></div>
+          </div>
+          <div class="ai">
+            <div class="aihead"><span class="badge-ai">AI 识别</span><b>舌象分析</b><span class="t">舌诊仪 TC-200 · 10:53</span>
+              <button class="btn sm plain">重新拍摄</button></div>
+            <div class="row"><button class="btn sm plain" disabled>✓ 已自动裁剪</button>
+              <button class="btn sm ghost" disabled>✓ 已自动分析</button>
+              <span class="t">分析完成，可逐项修正</span></div>
+            <div class="mosaic"><div><b>马赛克处理</b><span class="t">打码后仍可看形态，但不可还原个人面部/舌面细节</span></div>
+              <span class="tag ok">已打码</span><button class="btn sm plain">取消打码</button>
+              <button class="btn sm plain">舌色 / 苔色参数表</button></div>
+            <div class="airow"><span class="dim">舌质</span><span class="val">淡红</span><span class="cf">96%</span><span class="fx">医生修正</span>
+              <i class="bar"><b style="width:96%"></b></i></div>
+            <div class="airow"><span class="dim">舌苔</span><span class="val">薄白苔</span><span class="cf">91%</span><span class="fx">医生修正</span>
+              <i class="bar"><b style="width:91%"></b></i></div>
+            <div class="airow"><span class="dim">舌形</span><span class="val">齿痕舌</span><span class="cf">84%</span><span class="fx">医生修正</span>
+              <i class="bar mid"><b style="width:84%"></b></i></div>
+            <div class="ainote">AI 结论仅作参考，最终诊断由医师负责。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col ops">
+        <div class="card">
+          <button class="btn ghost">关闭摄像头</button>
+          <div class="btnsep"></div>
+          <button class="btn plain" disabled>已拍摄</button>
+          <div class="btnsep"></div>
+          <button class="btn plain" disabled>① 自动裁剪</button>
+          <button class="btn plain" disabled>② 自动分析</button>
+          <div class="btnsep"></div>
+          <button class="btn plain">上一项</button>
+          <button class="btn plain">下一项</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="actbar"><button class="btn plain">退出采集</button><button class="btn primary">完成采集并保存</button></div>
+
+    <div class="card tablecard">
+      <div class="ct">采集记录<span class="sub">共 8 条记录</span></div>
+      <table><thead><tr><th>记录号</th><th>患者</th><th>采集时间</th><th>四诊覆盖</th><th>项目完成</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td class="num">SZ20261204001</td><td>路遥</td><td class="num">2026-12-04 10:53</td>
+          <td><span class="mini"><i class="on-wang"></i><i class="on-wen"></i><i class="on-ask"></i><i class="on-qie"></i></span></td>
+          <td class="num">8/8 项</td><td><span class="tag ok">已完成</span></td></tr>
+        <tr><td class="num">SZ20261204002</td><td>陈恺</td><td class="num">2026-12-04 10:21</td>
+          <td><span class="mini"><i class="on-wang"></i><i class="on-qie"></i></span></td>
+          <td class="num">6/8 项　<span class="tag warn">可续采</span></td><td><span class="tag brand">进行中</span></td></tr>
+        <tr><td class="num">SZ20261128003</td><td>王秀芳</td><td class="num">2026-11-28 09:20</td>
+          <td><span class="mini"><i class="on-wang"></i><i class="on-wen"></i><i class="on-ask"></i><i class="on-qie"></i></span></td>
+          <td class="num">8/8 项</td><td><span class="tag ok">已完成</span></td></tr>
+      </tbody></table>
+    </div>
+  </main>
+</div><a class="back" href="index.html">← 返回风格对比</a></body></html>
